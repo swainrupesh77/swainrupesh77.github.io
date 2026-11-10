@@ -1,1 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rupesh Swain – Java Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F5;--surface:#FFFFFF;--ink:#14293B;--muted:#546A7B;--line:#D3DEE4;
+  --teal:#0C7C86;--teal-soft:#D6EEF0;--amber:#D9981B;--amber-soft:#FBEBC8;--red:#C4412F;--red-soft:#F8DAD5;--off:#E3E9ED;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1A24;--surface:#162532;--ink:#E7EEF2;--muted:#9AB0BF;--line:#26394A;
+  --teal:#3FC1CC;--teal-soft:#14414A;--amber:#F0B84A;--amber-soft:#4A3913;--red:#F08574;--red-soft:#4D2620;--off:#1F3141;color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0E1A24;--surface:#162532;--ink:#E7EEF2;--muted:#9AB0BF;--line:#26394A;
+  --teal:#3FC1CC;--teal-soft:#14414A;--amber:#F0B84A;--amber-soft:#4A3913;--red:#F08574;--red-soft:#4D2620;--off:#1F3141;color-scheme:dark;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;line-height:1.1;margin:0}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
+.nav strong{font-family:"Bricolage Grotesque",sans-serif;font-size:19px}
+.nav nav{display:flex;gap:20px;font-size:14px;overflow-x:auto}
+.nav nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+.nav nav a:hover{color:var(--ink)}
+section{padding:72px 0 8px}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 28px}
+.hero{padding:64px 0 24px}
+.hero h1{font-size:clamp(40px,8vw,84px);font-weight:800;letter-spacing:-.02em;max-width:14ch}
+.hero p{font-size:19px;max-width:58ch;color:var(--muted);margin:20px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;font-weight:500;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{border:1px solid var(--line);background:var(--surface);padding:4px 12px;border-radius:99px;font-size:14px}
 
+/* payroll demo */
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.demo h3{font-size:20px;margin-bottom:4px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dow{font-size:12px;color:var(--muted);text-align:center}
+.day{aspect-ratio:1;border-radius:8px;border:1.5px solid transparent;font:500 14px "IBM Plex Sans";cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--ink)}
+.day small{font-size:10px;font-weight:400}
+.day.P{background:var(--teal-soft);border-color:var(--teal)}
+.day.H{background:var(--amber-soft);border-color:var(--amber)}
+.day.A{background:var(--red-soft);border-color:var(--red)}
+.day.W{background:var(--off);cursor:default;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+input[type=number]{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:500 18px "IBM Plex Sans"}
+.slip{margin-top:18px;border-top:1.5px dashed var(--line)}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{font-weight:500}
+.row.total{border:0;padding-top:14px;font-size:20px;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;color:var(--teal)}
+.formula{font-size:13px;color:var(--muted);margin-top:10px}
+
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:32px 0;counter-reset:s}
+.flow div{padding:16px 16px 16px 18px;border-left:3px solid var(--teal);background:var(--surface);position:relative}
+.flow div+div{margin-left:8px}
+.flow b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:18px}
+.flow span{font-size:14px;color:var(--muted)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.mod{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.mod h3{font-size:17px;margin-bottom:4px}
+.mod p{margin:0;font-size:14px;color:var(--muted)}
+.mod.core{border-color:var(--teal);box-shadow:inset 4px 0 0 var(--teal)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+.card li{margin-bottom:6px}
+.meta{font-size:14px;color:var(--muted);margin:0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.skills h3{font-size:16px;margin-bottom:8px}
+.skills .chips{margin:0}
+footer{margin-top:80px;padding:40px 0;border-top:1px solid var(--line)}
+.contact{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:14px}
+.theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+@media (max-width:760px){.demo,.two{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr;gap:8px}.flow div+div{margin-left:0}.nav nav{display:none}}
+.hero{position:relative;overflow:hidden}
+.hero>*{position:relative;z-index:1}
+.hero>.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none;z-index:0}
+.o1{width:280px;height:280px;background:var(--teal);top:-60px;right:-40px;animation:drift 14s ease-in-out infinite alternate}
+.o2{width:220px;height:220px;background:var(--amber);left:35%;bottom:-120px;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-60px,40px) scale(1.2)}}
+.w{display:inline-block;opacity:0;transform:translateY(30px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.marq{overflow:hidden;border-block:1px solid var(--line);margin-top:56px;padding:12px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:scroll 30s linear infinite;font:700 18px "Bricolage Grotesque",sans-serif;color:var(--muted)}
+.track span{white-space:nowrap;padding-right:36px}
+.track span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:14px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.btn{transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+button.btn{font:inherit;font-weight:500;cursor:pointer;background:var(--teal);border-color:var(--teal);color:#fff}
+.day{transition:background .2s,border-color .2s,transform .15s}
+.day:not(:disabled):hover{transform:translateY(-2px)}
+.day.pop{animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.2)}}
+.tabs{display:flex;gap:6px;margin:12px 0 6px}
+.tab{flex:1;padding:8px 6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:500 13px "IBM Plex Sans",sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.gnote{font-size:13px;color:var(--muted);margin:0 0 6px;min-height:40px}
+.sub{font:700 14px "Bricolage Grotesque",sans-serif;color:var(--teal);margin:16px 0 0}
+.row.minus b{color:var(--red)}
+.row.minus b.na{color:var(--muted);font-weight:400;font-size:13px}
+.run{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.runtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.bar.go i{animation:fill 1.2s ease-out forwards}
+@keyframes fill{to{width:100%}}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+th{font-weight:500;color:var(--muted);text-align:right;padding:8px;border-bottom:1.5px solid var(--line);font-size:13px}
+td{padding:11px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td:first-child b{font:700 16px "Bricolage Grotesque",sans-serif;display:block}
+td:first-child small{color:var(--muted);font-size:12px}
+td.net{font-weight:700;color:var(--teal)}
+tr.rowin{animation:rowin .5s both}
+@keyframes rowin{from{opacity:0;transform:translateX(-26px)}}
+:root[data-theme="dark"] .btn.primary,:root[data-theme="dark"] button.btn,:root[data-theme="dark"] .tab[aria-pressed=true]{color:#06242A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary,:root:not([data-theme="light"]) button.btn,:root:not([data-theme="light"]) .tab[aria-pressed=true]{color:#06242A}}
+@media (max-width:760px){.run{padding:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.rv,.w{opacity:1!important;transform:none!important}.bar i{width:100%}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <strong>Rupesh Swain</strong>
+  <nav aria-label="Sections"><a href="#payroll">Payroll project</a><a href="#modules">Modules</a><a href="#other">Other work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <button class="theme" id="theme" type="button">Theme</button>
+</div></header>
+
+<main class="wrap">
+<div class="hero"><div class="orb o1"></div><div class="orb o2"></div>
+  <h1>I build payroll software that pays people correctly.</h1>
+  <p>Java full stack developer with 3 years of experience. I work on PAYDAY, a payroll and HRMS platform where attendance from biometric devices decides payable days and salary.</p>
+  <div class="btns"><a class="btn primary" href="#payroll">Try the attendance-to-salary demo</a><a class="btn" href="#contact">Contact me</a></div>
+  <div class="chips"><span class="chip">Spring Boot</span><span class="chip">Spring MVC</span><span class="chip">JPA / Hibernate</span><span class="chip">MySQL</span><span class="chip">REST APIs</span><span class="chip">Thymeleaf</span></div>
+</div>
+
+<div class="marq" aria-hidden="true"><div class="track"><span>Attendance</span><span>Payable days</span><span>Salary groups</span><span>Basic &amp; HRA</span><span>Allowances</span><span>EPF</span><span>ESIC</span><span>Recurring deductions</span><span>Payroll</span></div></div>
+
+<section id="payroll">
+  <h2>PAYDAY: from attendance to salary</h2>
+  <p class="lead">The core of PAYDAY is simple to say and hard to get right: every day’s attendance is recorded, the month’s payable days are calculated from it, and salary is generated from those days. Tap the days below to see it work.</p>
+  <div class="demo">
+    <div>
+      <h3>Monthly attendance</h3>
+      <p class="hint">Tap a working day to cycle Present → Half day → Absent. Sundays are paid weekly offs.</p>
+      <div class="cal" id="cal" role="group" aria-label="Attendance calendar"></div>
+      <div class="legend">
+        <span><i style="background:var(--teal-soft);border:1.5px solid var(--teal)"></i>Present</span>
+        <span><i style="background:var(--amber-soft);border:1.5px solid var(--amber)"></i>Half day</span>
+        <span><i style="background:var(--red-soft);border:1.5px solid var(--red)"></i>Absent</span>
+        <span><i style="background:var(--off)"></i>Weekly off</span>
+      </div>
+    </div>
+    <div>
+      <h3>Salary slip (demo)</h3>
+      <p class="hint">Illustrative numbers, not real data.</p>
+      <label for="sal">Monthly salary (₹)</label>
+      <input id="sal" type="number" min="0" step="500" value="20000">
+      <label for="rec" style="margin-top:10px">Recurring deduction, e.g. advance or loan (₹)</label>
+      <input id="rec" type="number" min="0" step="100" value="1000">
+      <div class="tabs" role="group" aria-label="Salary group"><button class="tab" type="button" data-g="0" aria-pressed="false">Management</button><button class="tab" type="button" data-g="1" aria-pressed="true">Staff</button><button class="tab" type="button" data-g="2" aria-pressed="false">Workers</button></div>
+      <p class="gnote" id="gnote"></p>
+      <div class="slip">
+        <div class="row"><span>Present days</span><b id="rP">0</b></div>
+        <div class="row"><span>Half days</span><b id="rH">0</b></div>
+        <div class="row"><span>Absent days</span><b id="rA">0</b></div>
+        <div class="row"><span>Weekly offs (paid)</span><b id="rW">0</b></div>
+        <div class="row"><span>Payable days</span><b id="rPay">0</b></div>
+        <p class="sub">Earnings for payable days</p>
+        <div class="row"><span id="lB">Basic</span><b id="eB">₹0</b></div>
+        <div class="row"><span id="lH">HRA</span><b id="eH">₹0</b></div>
+        <div class="row"><span>Allowance</span><b id="eA">₹0</b></div>
+        <div class="row"><span>Gross earned</span><b id="eG">₹0</b></div>
+        <p class="sub">Deductions</p>
+        <div class="row minus"><span>EPF (12% of basic)</span><b id="dE">₹0</b></div>
+        <div class="row minus"><span>ESIC (0.75% of gross)</span><b id="dS">₹0</b></div>
+        <div class="row minus"><span>Recurring deduction</span><b id="dR">₹0</b></div>
+        <div class="row total"><span>Net salary</span><span id="rNet">₹0</span></div>
+      </div>
+      <p class="formula">Each component ÷ 30 × payable days. EPF, ESIC and recurring deductions are then subtracted. Rates are demo values; every salary group sets its own.</p>
+    </div>
+  </div>
+
+  <div class="run" id="run">
+    <div class="runtop"><div><h3>Group-wise salary generation</h3><p class="hint" style="margin:4px 0 0">The same attendance and salary, run through each salary group’s structure.</p></div><button class="btn" id="runBtn" type="button">Generate payroll</button></div>
+    <div class="bar" id="bar"><i></i></div>
+    <div class="tbl"><table><thead><tr><th>Salary group</th><th>Basic</th><th>HRA</th><th>Allowance</th><th>EPF</th><th>ESIC</th><th>Recurring</th><th>Net salary</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <p class="formula">ESIC applies only when the monthly salary is ₹21,000 or less, and only for groups that have it.</p>
+  </div>
+
+  <div class="flow" aria-label="How PAYDAY calculates salary">
+    <div><b>Capture</b><span>Biometric devices log punches in real time.</span></div>
+    <div><b>Calculate</b><span>Shifts and leave are applied automatically.</span></div>
+    <div><b>Payable days</b><span>Attendance becomes the month’s payable days.</span></div>
+    <div><b>Generate</b><span>Payroll and salary are produced from those days.</span></div>
+  </div>
+</section>
+
+<section id="modules">
+  <h2>One platform, many modules</h2>
+  <p class="lead">Attendance and payroll sit at the centre. Around them, PAYDAY covers the rest of the HR cycle.</p>
+  <div class="mods">
+    <div class="mod core"><h3>Attendance</h3><p>Biometric integration, real-time punches, shift and leave calculation.</p></div>
+    <div class="mod core"><h3>Payroll</h3><p>Attendance-based payable days and automated salary generation.</p></div>
+    <div class="mod core"><h3>Salary groups</h3><p>Group-wise salary structures with Basic, HRA and allowances.</p></div>
+    <div class="mod core"><h3>EPF &amp; ESIC</h3><p>Statutory contributions calculated per group.</p></div>
+    <div class="mod core"><h3>Allowances &amp; deductions</h3><p>Allowances plus recurring deductions like advances and loans.</p></div>
+    <div class="mod"><h3>Recruitment</h3><p>Hiring workflow from opening to selection.</p></div>
+    <div class="mod"><h3>Appraisals &amp; Productivity</h3><p>Performance reviews and productivity tracking.</p></div>
+    <div class="mod"><h3>Training &amp; Development</h3><p>Plan and track employee training.</p></div>
+    <div class="mod"><h3>Forms</h3><p>Configurable HR forms and approvals.</p></div>
+    <div class="mod"><h3>Project management</h3><p>Projects and team work in one place.</p></div>
+    <div class="mod"><h3>Visitor management</h3><p>Visitor entry and records.</p></div>
+    <div class="mod"><h3>Asset tracking</h3><p>Know which asset is with whom.</p></div>
+    <div class="mod"><h3>Helpdesk</h3><p>Employee requests and issue tracking.</p></div>
+  </div>
+</section>
+
+<section id="other">
+  <h2>Other work and experience</h2>
+  <div class="two" style="margin-top:20px">
+    <div class="card">
+      <h3>College Admission Portal</h3>
+      <p class="meta">STPL, Bhubaneswar</p>
+      <ul>
+        <li>Student registration, document upload, application tracking and admin approval.</li>
+        <li>Merit list generation, automated seat allocation and admit cards.</li>
+        <li>Real-time notifications for application status and results.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Full Stack Java Developer</h3>
+      <p class="meta">STPL, Bhubaneswar · April 2024 – present</p>
+      <ul>
+        <li>Build and maintain PAYDAY end to end, from database to UI.</li>
+        <li>Debugging, performance tuning and feature delivery in agile teams.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills and education</h2>
+  <div class="skills" style="margin-top:20px">
+    <div><h3>Backend</h3><div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Spring MVC</span><span class="chip">Spring Data JPA</span><span class="chip">Hibernate</span><span class="chip">REST APIs</span></div></div>
+    <div><h3>Frontend</h3><div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">jQuery</span><span class="chip">Bootstrap</span><span class="chip">Thymeleaf</span></div></div>
+    <div><h3>Database</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">SQL queries</span><span class="chip">Schema design</span></div></div>
+    <div><h3>Tools</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Maven</span><span class="chip">Postman</span><span class="chip">JIRA</span><span class="chip">IntelliJ</span><span class="chip">VS Code</span></div></div>
+  </div>
+  <div class="two" style="margin-top:28px">
+    <div class="card"><h3>MCA</h3><p class="meta">NIIS Institute of Business Administration, Bhubaneswar · 2022</p></div>
+    <div class="card"><h3>Full Stack Development in Java</h3><p class="meta">Naresh IT, Hyderabad</p></div>
+  </div>
+</section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2>Let’s work together</h2>
+  <p class="lead" style="margin-bottom:0">Available for opportunities.</p>
+  <div class="contact">
+    <a href="mailto:rupeshswain9@gmail.com">rupeshswain9@gmail.com</a>
+    <a href="tel:+917788942093">+91 7788942093</a>
+    <span>Bhubaneswar, India</span>
+  </div>
+</div></footer>
+
+<script>
+(function(){
+  var DAYS=30, START=1; // month starts on Monday (index 1 = Mon, 0 = Sun)
+  var state=[], cal=document.getElementById('cal');
+  var preset={5:'A',12:'H',13:'A',20:'H',26:'A'};
+  ['S','M','T','W','T','F','S'].forEach(function(d){var e=document.createElement('div');e.className='dow';e.textContent=d;cal.appendChild(e)});
+  for(var i=0;i<START;i++){cal.appendChild(document.createElement('div'))}
+  for(var d=1;d<=DAYS;d++){
+    var dow=(START+d-1)%7, b=document.createElement('button');
+    b.type='button';b.className='day';
+    state[d]=dow===0?'W':(preset[d]||'P');
+    b.dataset.d=d;cal.appendChild(b);
+    if(dow!==0){b.addEventListener('click',(function(n){return function(){
+      state[n]=state[n]==='P'?'H':state[n]==='H'?'A':'P';render();cal.querySelector('[data-d="'+n+'"]').classList.add('pop')}})(d))}
+    else b.disabled=true;
+  }
+  var $=function(i){return document.getElementById(i)};
+  var sal=$('sal'), rec=$('rec'), g=1, curPay=0, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G=[
+    {n:'Management',b:.40,h:.50,epf:1,esic:0,note:'Basic 40% of salary, HRA 50% of basic, the rest as allowance. EPF applies, ESIC does not.'},
+    {n:'Staff',b:.50,h:.40,epf:1,esic:1,note:'Basic 50% of salary, HRA 40% of basic, the rest as allowance. EPF and ESIC apply.'},
+    {n:'Workers',b:.60,h:.30,epf:1,esic:1,note:'Basic 60% of salary, HRA 30% of basic, the rest as allowance. EPF and ESIC apply.'}
+  ];
+  function inr(v){return '₹'+Math.round(v).toLocaleString('en-IN')}
+  function calc(grp,s,pay,rc){
+    var f=pay/DAYS, basic=s*grp.b*f, hra=s*grp.b*grp.h*f, allow=s*(1-grp.b-grp.b*grp.h)*f, gross=basic+hra+allow;
+    var epf=grp.epf?basic*.12:0, esicNA=!!grp.esic&&s>21000, esic=(grp.esic&&!esicNA)?gross*.0075:0;
+    return {basic:basic,hra:hra,allow:allow,gross:gross,epf:epf,esic:esic,esicNA:esicNA,rec:rc,net:Math.max(0,gross-epf-esic-rc)};
+  }
+  function tween(el,to){
+    var from=el._v||0; el._v=to; cancelAnimationFrame(el._r);
+    if(reduce||from===to){el.textContent=inr(to);return}
+    var t0=performance.now();
+    (function step(t){var p=Math.min(1,(t-t0)/450);p=1-Math.pow(1-p,3);el.textContent=inr(from+(to-from)*p);if(p<1)el._r=requestAnimationFrame(step)})(t0);
+  }
+  function runTable(anim){
+    var s=parseFloat(sal.value)||0, rc=parseFloat(rec.value)||0, h='';
+    G.forEach(function(grp,i){
+      var r=calc(grp,s,curPay,rc);
+      h+='<tr'+(anim?' class="rowin" style="animation-delay:'+(i*180)+'ms"':'')+'><td><b>'+grp.n+'</b><small>Basic '+Math.round(grp.b*100)+'%</small></td><td>'+inr(r.basic)+'</td><td>'+inr(r.hra)+'</td><td>'+inr(r.allow)+'</td><td>−'+inr(r.epf)+'</td><td>'+(!grp.esic?'—':r.esicNA?'n/a':'−'+inr(r.esic))+'</td><td>−'+inr(r.rec)+'</td><td class="net" data-v="'+r.net+'">'+(anim?'₹0':inr(r.net))+'</td></tr>';
+    });
+    $('tb').innerHTML=h;
+    if(anim){
+      $('tb').querySelectorAll('td.net').forEach(function(td,i){setTimeout(function(){tween(td,+td.dataset.v)},i*180+300)});
+      var bar=$('bar');bar.classList.remove('go');void bar.offsetWidth;bar.classList.add('go');
+    }
+  }
+  sal.addEventListener('input',render);rec.addEventListener('input',render);
+  $('runBtn').addEventListener('click',function(){runTable(true)});
+  document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){g=+b.dataset.g;render()})});
+  function render(){
+    var c={P:0,H:0,A:0,W:0};
+    cal.querySelectorAll('.day').forEach(function(b){
+      var s=state[b.dataset.d];c[s]++;
+      b.className='day '+s;
+      var lbl={P:'Present',H:'Half',A:'Absent',W:'Off'}[s];
+      b.innerHTML=b.dataset.d+'<small>'+lbl+'</small>';
+      b.setAttribute('aria-label','Day '+b.dataset.d+': '+lbl);
+    });
+    var pay=c.P+c.H*0.5+c.W;
+    document.getElementById('rP').textContent=c.P;
+    document.getElementById('rH').textContent=c.H;
+    document.getElementById('rA').textContent=c.A;
+    document.getElementById('rW').textContent=c.W;
+    document.getElementById('rPay').textContent=pay+' / '+DAYS;
+    var r=calc(G[g],parseFloat(sal.value)||0,pay,parseFloat(rec.value)||0);
+    curPay=pay;
+    tween($('eB'),r.basic);tween($('eH'),r.hra);tween($('eA'),r.allow);tween($('eG'),r.gross);
+    tween($('dE'),r.epf);tween($('dR'),r.rec);tween($('rNet'),r.net);
+    var ds=$('dS');
+    if(r.esicNA||!G[g].esic){ds.className='na';ds.textContent=G[g].esic?'Not applicable (salary above ₹21,000)':'Not applicable for this group';ds._v=0}
+    else{ds.className='';tween(ds,r.esic)}
+    $('lB').textContent='Basic ('+Math.round(G[g].b*100)+'%)';
+    $('lH').textContent='HRA ('+Math.round(G[g].h*100)+'% of basic)';
+    $('gnote').textContent=G[g].note;
+    document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.g===g))});
+    runTable(false);
+  }
+  render();
+
+  /* motion */
+  var h1=document.querySelector('.hero h1');
+  h1.innerHTML=h1.textContent.split(' ').map(function(w,i){return '<span class="w" style="animation-delay:'+(i*90)+'ms">'+w+'</span>'}).join(' ');
+  var tk=document.querySelector('.track');tk.innerHTML+=tk.innerHTML;
+  var els=document.querySelectorAll('section h2,.lead,.demo,.run,.flow div,.mod,.card,.skills>div');
+  function idx(e){return Array.prototype.indexOf.call(e.parentNode.children,e)}
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});runTable(true)}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');if(en.target.id==='run')runTable(true);io.unobserve(en.target)}
+    })},{threshold:.15});
+    els.forEach(function(e){e.classList.add('rv');e.style.transitionDelay=(idx(e)%6*70)+'ms';io.observe(e)});
+  }
+  var t=document.getElementById('theme'), root=document.documentElement;
+  t.addEventListener('click',function(){
+    var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme=dark?'light':'dark';
+  });
+})();
+</script>
+</body>
+</html>
